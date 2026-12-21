@@ -1,1 +1,321 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OW Development | Roblox Studio</title>
+<meta name="description" content="OW Development - Roblox building, scripting, modelling and UI design.">
+<style>
+:root {
+  --navy: #081321;
+  --panel: #101f32;
+  --blue: #2676bd;
+  --light: #eaf2fa;
+  --muted: #9aadc2;
+  --line: rgba(255,255,255,.12);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--navy);
+  color: var(--light);
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.6;
+}
+a { color: inherit; text-decoration: none; }
+header {
+  position: sticky; top: 0; z-index: 10;
+  background: rgba(8,19,33,.94);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+.nav {
+  max-width: 1160px; margin: auto; padding: 17px 24px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.logo { font-size: 20px; font-weight: 800; letter-spacing: 2px; }
+.logo span { color: #65b5f2; }
+.nav-links { display: flex; gap: 27px; font-size: 13px; color: #c2d0df; }
+.nav-links a:hover { color: white; }
+.hero {
+  min-height: 590px; display: flex; align-items: center;
+  position: relative; overflow: hidden;
+  background:
+    linear-gradient(90deg, rgba(8,19,33,.98), rgba(8,19,33,.78), rgba(8,19,33,.45)),
+    radial-gradient(circle at 80% 45%, #1d527d 0, #102d49 30%, #081321 68%);
+}
+.hero:after {
+  content: ""; position: absolute; width: 470px; height: 470px;
+  right: 8%; top: 55px; border: 1px solid rgba(108,184,239,.18);
+  border-radius: 50%;
+  box-shadow: 0 0 0 35px rgba(108,184,239,.035),
+              0 0 0 75px rgba(108,184,239,.025);
+}
+.hero-inner {
+  max-width: 1160px; width: 100%; margin: auto;
+  padding: 100px 24px; position: relative; z-index: 1;
+}
+.eyebrow {
+  color: #78bdf0; font-size: 12px; letter-spacing: 3px;
+  font-weight: bold; text-transform: uppercase; margin-bottom: 20px;
+}
+h1 { font-size: clamp(43px, 7vw, 76px); line-height: 1.05; max-width: 720px; }
+h1 span { color: #70b8ef; }
+.hero p { color: #bdcada; max-width: 570px; margin: 24px 0 30px; font-size: 17px; }
+.buttons { display: flex; gap: 13px; flex-wrap: wrap; }
+.btn {
+  display: inline-block; padding: 13px 22px; border-radius: 4px;
+  font-weight: bold; font-size: 13px; transition: .2s;
+}
+.btn-primary { background: var(--blue); color: white; }
+.btn-primary:hover { background: #398ed6; transform: translateY(-2px); }
+.btn-outline { border: 1px solid #71869d; color: white; }
+.btn-outline:hover { background: rgba(255,255,255,.08); }
+.section { max-width: 1160px; margin: auto; padding: 85px 24px; }
+.section-heading { margin-bottom: 36px; }
+.section-heading small { color: #70b8ef; letter-spacing: 3px; font-weight: bold; }
+.section-heading h2 { font-size: 34px; margin-top: 7px; }
+.section-heading p { color: var(--muted); margin-top: 8px; max-width: 620px; }
+.projects {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+}
+.project {
+  background: var(--panel); border: 1px solid var(--line);
+  border-radius: 7px; overflow: hidden; transition: .2s;
+}
+.project:hover { transform: translateY(-5px); border-color: #438bc4; }
+.project-image {
+  height: 190px; background:
+    linear-gradient(135deg, rgba(38,118,189,.24), rgba(8,19,33,.8)),
+    repeating-linear-gradient(135deg, #142b43 0 2px, #102239 2px 12px);
+  display: flex; align-items: center; justify-content: center;
+  color: #91a9c1; font-size: 12px; letter-spacing: 2px;
+  text-transform: uppercase; text-align: center; padding: 15px;
+}
+.project-image img { width: 100%; height: 100%; object-fit: cover; }
+.project-content { padding: 21px; }
+.project-content small { color: #70b8ef; letter-spacing: 1.5px; }
+.project-content h3 { margin: 7px 0; font-size: 20px; }
+.project-content p { color: var(--muted); font-size: 14px; }
+.tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 17px; }
+.tags span {
+  background: #1b3550; color: #b8d9f4; padding: 5px 9px;
+  border-radius: 3px; font-size: 11px;
+}
+.about-grid {
+  display: grid; grid-template-columns: 1.2fr .8fr; gap: 50px;
+  align-items: center;
+}
+.about-text p { color: #b3c1d0; margin-top: 15px; }
+.info-panel {
+  background: linear-gradient(145deg, #142b43, #0d1b2c);
+  border: 1px solid var(--line); padding: 28px; border-radius: 7px;
+}
+.info-panel h3 { margin-bottom: 16px; }
+.info-row {
+  display: flex; justify-content: space-between; gap: 15px;
+  padding: 12px 0; border-bottom: 1px solid var(--line);
+  font-size: 13px;
+}
+.info-row:last-child { border: 0; }
+.info-row span:last-child { color: #83c2f2; text-align: right; }
+.skills {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px;
+}
+.skill {
+  background: var(--panel); border: 1px solid var(--line);
+  border-radius: 5px; padding: 23px;
+}
+.skill .number { color: #70b8ef; font-size: 12px; letter-spacing: 2px; }
+.skill h3 { margin: 9px 0 5px; font-size: 17px; }
+.skill p { color: var(--muted); font-size: 13px; }
+.contact {
+  background: linear-gradient(120deg, #102b46, #0d1c2e);
+  border: 1px solid var(--line); border-radius: 8px;
+  padding: 42px; text-align: center;
+}
+.contact h2 { font-size: 32px; }
+.contact p { color: #b3c1d0; margin: 12px auto 23px; max-width: 550px; }
+footer {
+  border-top: 1px solid var(--line); padding: 25px 24px;
+  color: #8295aa; font-size: 12px;
+}
+.footer-inner {
+  max-width: 1160px; margin: auto; display: flex;
+  justify-content: space-between; gap: 15px; flex-wrap: wrap;
+}
+@media(max-width: 800px) {
+  .projects { grid-template-columns: 1fr 1fr; }
+  .skills { grid-template-columns: 1fr 1fr; }
+  .about-grid { grid-template-columns: 1fr; }
+  .hero { min-height: 530px; }
+  .hero:after { right: -230px; }
+}
+@media(max-width: 540px) {
+  .nav { align-items: flex-start; flex-direction: column; gap: 12px; }
+  .nav-links { gap: 16px; flex-wrap: wrap; }
+  .projects, .skills { grid-template-columns: 1fr; }
+  .section { padding: 60px 20px; }
+  .contact { padding: 28px 18px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="nav">
+    <a class="logo" href="#">OW <span>DEVELOPMENT</span></a>
+    <div class="nav-links">
+      <a href="#home">HOME</a>
+      <a href="#projects">PROJECTS</a>
+      <a href="#about">ABOUT</a>
+      <a href="#skills">SKILLS</a>
+      <a href="#contact">CONTACT</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="hero-inner">
+    <div class="eyebrow">ROBLOX DEVELOPMENT · EST. 2026</div>
+    <h1>BUILDING <span>BEYOND</span> EXPECTATIONS.</h1>
+    <p>
+      Welcome to OW Development. A showcase of Roblox projects,
+      creative builds and development work — from detailed environments
+      to complete experiences.
+    </p>
+    <div class="buttons">
+      <a class="btn btn-primary" href="#projects">EXPLORE PROJECTS</a>
+      <a class="btn btn-outline" href="#about">ABOUT OW DEVELOPMENT</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="projects">
+  <div class="section-heading">
+    <small>THE PORTFOLIO</small>
+    <h2>Featured Projects</h2>
+    <p>A selection of projects, builds and experiences developed in Roblox Studio.</p>
+  </div>
+
+  <div class="projects">
+    <article class="project">
+      <div class="project-image">PROJECT IMAGE 01</div>
+      <div class="project-content">
+        <small>PROJECT 01</small>
+        <h3>Project Name</h3>
+        <p>Replace this with a short description of your first Roblox project.</p>
+        <div class="tags"><span>BUILDING</span><span>ROBLOX</span></div>
+      </div>
+    </article>
+
+    <article class="project">
+      <div class="project-image">PROJECT IMAGE 02</div>
+      <div class="project-content">
+        <small>PROJECT 02</small>
+        <h3>Project Name</h3>
+        <p>Replace this with a short description of your second Roblox project.</p>
+        <div class="tags"><span>SCRIPTING</span><span>ROBLOX</span></div>
+      </div>
+    </article>
+
+    <article class="project">
+      <div class="project-image">PROJECT IMAGE 03</div>
+      <div class="project-content">
+        <small>PROJECT 03</small>
+        <h3>Project Name</h3>
+        <p>Replace this with a short description of your third Roblox project.</p>
+        <div class="tags"><span>DESIGN</span><span>ROBLOX</span></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="section" id="about">
+  <div class="about-grid">
+    <div class="about-text">
+      <div class="section-heading">
+        <small>WHO WE ARE</small>
+        <h2>About OW Development</h2>
+      </div>
+      <p>
+        OW Development is an independent Roblox development portfolio
+        focused on creating detailed, engaging and memorable experiences.
+      </p>
+      <p>
+        From environment design and modelling to scripting and user
+        interfaces, this portfolio brings together different areas of
+        Roblox development and showcases the work behind each project.
+      </p>
+      <p>
+        Explore the projects to see what's been created and what is
+        currently being developed.
+      </p>
+    </div>
+    <div class="info-panel">
+      <h3>DEVELOPMENT PROFILE</h3>
+      <div class="info-row"><span>Studio</span><span>OW Development</span></div>
+      <div class="info-row"><span>Platform</span><span>Roblox</span></div>
+      <div class="info-row"><span>Speciality</span><span>Multi-discipline</span></div>
+      <div class="info-row"><span>Focus</span><span>Quality & Detail</span></div>
+      <div class="info-row"><span>Established</span><span>2026</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="skills">
+  <div class="section-heading">
+    <small>WHAT I DO</small>
+    <h2>Skills & Services</h2>
+    <p>Different parts of the development process, brought together in one place.</p>
+  </div>
+  <div class="skills">
+    <div class="skill">
+      <div class="number">01 / BUILD</div>
+      <h3>Building</h3>
+      <p>Creating environments, maps and detailed Roblox locations.</p>
+    </div>
+    <div class="skill">
+      <div class="number">02 / CODE</div>
+      <h3>Scripting</h3>
+      <p>Developing gameplay systems and interactive features.</p>
+    </div>
+    <div class="skill">
+      <div class="number">03 / DESIGN</div>
+      <h3>UI Design</h3>
+      <p>Designing interfaces, menus and user experiences.</p>
+    </div>
+    <div class="skill">
+      <div class="number">04 / CREATE</div>
+      <h3>Modelling</h3>
+      <p>Creating assets and objects for Roblox experiences.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="contact">
+  <div class="contact">
+    <div class="eyebrow">GET IN TOUCH</div>
+    <h2>Interested in my work?</h2>
+    <p>
+      Want to explore a project or discuss development?
+      You can find my Roblox profile below.
+    </p>
+    <!-- Replace # with your public Roblox profile URL -->
+    <a class="btn btn-primary" href="#" target="_blank" rel="noopener">ROBLOX PROFILE</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <span>© 2026 OW DEVELOPMENT. ALL RIGHTS RESERVED.</span>
+    <span>INDEPENDENT ROBLOX DEVELOPER PORTFOLIO</span>
+  </div>
+</footer>
+
+</body>
+</html>
+
